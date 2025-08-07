@@ -192,7 +192,7 @@ class Main {
       this.knn.clearClass(i);
       this.exampleCountDisplay[i].innerText = " 0 examples";
       this.gestureCards[i].removeChild(this.gestureCards[i].childNodes[1]);
-      this.checkMarks[i].src = "Images\\loader.gif";
+      this.checkMarks[i].src = "Images/loader.gif";
     });
 
     // Variables for training information for the user
@@ -215,7 +215,7 @@ class Main {
     this.trainedCardsHolder.appendChild(gestureCard);
 
     exampleCountDisplay.innerText = " 0 examples";
-    checkMark.src = 'Images\\loader.gif';
+    checkMark.src = 'Images/loader.gif';
     this.exampleCountDisplay.push(exampleCountDisplay);
     this.checkMarks.push(checkMark);
     this.gestureCards.push(gestureCard);
@@ -274,6 +274,23 @@ class Main {
         }
         return;
       });
+
+      // if done retrain button is pressed again, change the add gesture card back to add gesture mode instead of retrain mode
+      this.doneRetrain.addEventListener('click', () => {
+        this.addGestureTitle.innerText = "Add Gesture";
+        this.addWordForm.style.display = "block";
+
+        const gestureCards = document.getElementsByClassName("trained-gestures");
+        for(let i = 0; i < gestureCards.length; i++) {
+          gestureCards[i].style.marginTop = "17px";
+        }
+
+        this.trainingCommands.innerHTML = "";
+        this.addWordForm.style.display = "block";
+        this.plusImage.src = "Images/plus_sign.svg";
+        this.plusImage.classList.add("rotateInLeft");
+        this.doneRetrain.style.display = "none";
+      });
     } else {
       alert('You haven\'t added any examples yet.\n\nAdd a Gesture, then perform the sign in front of the webcam.');
     }
@@ -303,7 +320,7 @@ class Main {
       this.knn.clearClass(i);
       this.exampleCountDisplay[i].innerText = " 0 examples";
       this.gestureCards[i].removeChild(this.gestureCards[i].childNodes[1]);
-      this.checkMarks[i].src = 'Images\\loader.gif';
+      this.checkMarks[i].src = 'Images/loader.gif';
     });
 
     // Create elements to display training information for the user
@@ -364,18 +381,6 @@ class Main {
       }
     });
 
-    // if done retrain button is pressed again, change the add gesture card back to add gesture mode instead of retrain mode
-    this.doneRetrain.addEventListener('click', () => {
-      this.addGestureTitle.innerText = "Add Gesture";
-      this.addWordForm.style.display = "block";
-      gestureCard.style.marginTop = "17px";
-
-      this.trainingCommands.innerHTML = "";
-      this.addWordForm.style.display = "block";
-      this.plusImage.src = "Images/plus_sign.svg";
-      this.plusImage.classList.add("rotateInLeft");
-      this.doneRetrain.style.display = "none";
-    });
   }
 
   // This function starts the training process.
@@ -416,13 +421,13 @@ class Main {
         if (exampleCount == 1 && this.gestureCards[gestureIndex].childNodes[1] == null) {
           var gestureImg = document.createElement("canvas");
           gestureImg.className = "trained_image";
-          gestureImg.getContext('2d').drawImage(video, 0, 0, 400, 180);
+          gestureImg.getContext('2d').drawImage(this.video, 0, 0, 400, 180);
           this.gestureCards[gestureIndex].appendChild(gestureImg);
         }
 
         // if 30 examples are trained, show check mark to the user 
         if (exampleCount == 30) {
-          this.checkMarks[gestureIndex].src = "Images//checkmark.svg";
+          this.checkMarks[gestureIndex].src = "Images/checkmark.svg";
           this.checkMarks[gestureIndex].classList.add("animated");
           this.checkMarks[gestureIndex].classList.add("rotateIn");
         }
@@ -578,7 +583,7 @@ class Main {
   /*This function displays the button that start video call.*/
   createVideoCallBtn() {
     // Display video call feed instead of normal webcam feed when video call btn is clicked
-    videoCallBtn.addEventListener('click', () => {
+    this.videoCallBtn.addEventListener('click', () => {
       this.stageTitle.innerText = "Video Call";
       this.stageInstruction.innerText = "Translate Gestures to talk to people on Video Call";
 
